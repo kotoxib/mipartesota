@@ -1,0 +1,156 @@
+/* ============================================================
+   DE MI PARTE — coleccion3.css
+   Detalle de invitación: galería + info + comprar + personalizar.
+   ============================================================ */
+
+/* ── Detalle ─────────────────────────────────────────────── */
+.inv-detalle {
+  padding: 56px 7% 24px;
+  background: var(--color-beige);
+}
+.inv-detalle__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.inv-detalle__body[hidden] { display: none; }
+
+.inv-detalle__gallery { display: flex; flex-direction: column; gap: 16px; }
+.inv-detalle__gallery .invitacion-item__main { aspect-ratio: 4/5; }
+.inv-detalle__demo-link {
+  align-self: flex-start;
+  font-family: var(--font-secondary);
+  font-size: 0.78rem;
+  color: var(--color-cherry);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+
+.inv-detalle__info { display: flex; flex-direction: column; gap: 14px; padding-top: 8px; }
+.inv-detalle__titulo {
+  font-family: var(--font-primary);
+  font-style: italic;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: var(--color-text);
+}
+.inv-detalle__desc {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--color-muted);
+  max-width: 460px;
+}
+.inv-detalle__musica {
+  font-family: var(--font-secondary);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-cherry);
+  border: 1px solid currentColor;
+  padding: 5px 12px;
+  align-self: flex-start;
+}
+.inv-detalle__precio-base {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 6px;
+  font-family: var(--font-secondary);
+}
+.inv-detalle__precio-base span {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.inv-detalle__precio-base strong {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+#comprarBtn { align-self: flex-start; margin-top: 8px; }
+
+/* ── Personalizar ────────────────────────────────────────── */
+.personalizar {
+  padding: 64px 7% 96px;
+  background: var(--color-beige);
+  border-top: 1px solid var(--color-border);
+  max-width: 760px;
+  margin: 0 auto;
+}
+.personalizar__titulo {
+  font-family: var(--font-primary);
+  font-style: italic;
+  font-size: 1.7rem;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+.personalizar__hint { font-size: 0.82rem; color: var(--color-muted); margin-bottom: 32px; }
+
+.personalizar__opciones { display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; }
+.personalizar__opcion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+}
+.personalizar__opcion-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+.personalizar__opcion-check input { width: 18px; height: 18px; accent-color: var(--color-cherry); }
+.personalizar__opcion-precio {
+  font-family: var(--font-secondary);
+  font-size: 0.82rem;
+  color: var(--color-cherry);
+  white-space: nowrap;
+}
+.personalizar__nota {
+  width: 100%;
+  font-family: var(--font-secondary);
+  font-size: 0.85rem;
+  padding: 12px 14px;
+  margin-top: -2px;
+  border: 1px solid var(--color-border);
+  background: #fff;
+  outline: none;
+  resize: vertical;
+}
+.personalizar__nota:focus { border-color: var(--color-cherry); }
+.personalizar__nota[hidden] { display: none; }
+
+.personalizar__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 18px 20px;
+  background: var(--color-cherry);
+  color: #fff;
+  margin-bottom: 24px;
+}
+.personalizar__total span {
+  font-family: var(--font-secondary);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.personalizar__total strong { font-size: 1.4rem; font-weight: 500; }
+#enviarResumenBtn { width: 100%; justify-content: center; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .inv-detalle__body { grid-template-columns: 1fr; gap: 32px; }
+  .personalizar { padding: 48px 6% 64px; }
+}
+@media (max-width: 600px) {
+  .inv-detalle { padding: 40px 6% 16px; }
+  .personalizar__opcion { flex-direction: column; align-items: flex-start; gap: 8px; }
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación — De Mi Parte</title>
+  <meta name="description" content="Detalle y personalización de tu invitación — De Mi Parte." />
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="coleccion.css" />
+  <link rel="stylesheet" href="coleccion3.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       TOPBAR
+  ═══════════════════════════════════════ -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+
+      <nav class="topbar__nav topbar__nav--left" aria-label="Menú izquierdo">
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+      </nav>
+
+      <a href="index.html" class="topbar__logo" aria-label="De Mi Parte — Inicio">
+        <img src="img/logo_topbar.png" alt="De Mi Parte" class="logo-img">
+      </a>
+
+      <nav class="topbar__nav topbar__nav--right" aria-label="Menú derecho">
+        <a href="coleccion1.html">Colección</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main style="padding-top: var(--header-h);">
+
+    <!-- ── Back nav ──────────────────────────────────────── -->
+    <nav class="page-nav" aria-label="Navegación de página">
+      <a href="coleccion1.html" id="volverLink" class="page-nav__link page-nav__link--back">Atrás</a>
+    </nav>
+
+    <!-- ── Detalle de la invitación (cargado desde Firestore) ── -->
+    <section class="inv-detalle">
+      <p class="col-list__status" id="detalleStatus">Cargando…</p>
+
+      <div class="inv-detalle__body" id="detalleBody" hidden>
+
+        <div class="inv-detalle__gallery invitacion-item__gallery">
+          <div class="invitacion-item__main">
+            <img id="galeriaPrincipal" class="invitacion-item__main-img" alt="">
+          </div>
+          <div class="invitacion-item__thumbs" id="galeriaThumbs"></div>
+          <a href="#" id="demoLink" class="inv-detalle__demo-link" target="_blank" rel="noopener" hidden>Ver demo animada ↗</a>
+        </div>
+
+        <div class="inv-detalle__info">
+          <span class="eyebrow" id="coleccionNombre"></span>
+          <h1 class="inv-detalle__titulo" id="tituloEl"></h1>
+          <p class="inv-detalle__desc" id="descripcionEl"></p>
+          <span class="inv-detalle__musica" id="musicaBadge"></span>
+
+          <div class="inv-detalle__precio-base">
+            <span>Precio base</span>
+            <strong id="precioBaseEl"></strong>
+          </div>
+
+          <a href="#" id="comprarBtn" class="btn btn--dark" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Personalizar ─────────────────────────────────────── -->
+    <section class="personalizar" id="personalizarSection" hidden>
+      <h2 class="personalizar__titulo">Personaliza tu invitación</h2>
+      <p class="personalizar__hint">Elige lo que quieras agregar — el precio se suma automáticamente.</p>
+
+      <div class="personalizar__opciones" id="opcionesContainer"></div>
+
+      <div class="personalizar__total">
+        <span>Total con personalización</span>
+        <strong id="totalPersonalizadoEl"></strong>
+      </div>
+
+      <a href="#" id="enviarResumenBtn" class="btn btn--dark" target="_blank" rel="noopener">Enviar resumen por WhatsApp</a>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <p class="footer__nav-title">Servicios</p>
+        <ul class="footer__nav">
+          <li><a href="coleccion1.html">Colección</a></li>
+          <li><a href="servicios.html#digital">Invitación Digital</a></li>
+          <li><a href="servicios.html#web">Invitación Web</a></li>
+          <li><a href="servicios.html#branding">Branding</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer__col footer__col--center">
+        <a href="index.html" aria-label="De Mi Parte — Inicio">
+          <div class="footer__logo--text">
+            <span>DE MI PARTE</span>
+            <span>Wedding Design Studio</span>
+          </div>
+        </a>
+      </div>
+      <div class="footer__col">
+        <div class="footer__contact">
+          <p>info@demiparte.com</p>
+          <p>@demiparte.pe</p>
+        </div>
+        <div class="footer__legal">
+          <a href="terminos.html">Términos y condiciones</a>
+          <a href="privacidad.html">Protección de la Privacidad</a>
+        </div>
+      </div>
+    </div>
+    <p class="footer__bottom">© 2026 De mi Parte | Wedding Design Studio</p>
+  </footer>
+
+  <script>
+    const topbar = document.getElementById('topbar');
+    window.addEventListener('scroll', () => {
+      topbar.classList.toggle('topbar--scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+  <script type="module" src="coleccion3.js"></script>
+  <script src="scroll-top.js" defer></script>
+
+</body>
+</html>

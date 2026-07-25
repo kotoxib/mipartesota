@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colección — De Mi Parte</title>
+  <meta name="description" content="Colección exclusiva de diseños de autor para invitaciones de boda." />
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="coleccion.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       TOPBAR
+  ═══════════════════════════════════════ -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+
+      <!-- Menú izquierdo -->
+      <nav class="topbar__nav topbar__nav--left" aria-label="Menú izquierdo">
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+      </nav>
+
+      <!-- Logo central — listo para imagen -->
+      <a href="index.html" class="topbar__logo" aria-label="De Mi Parte — Inicio">
+        <!--
+          LOGO: cuando tengas el archivo, reemplaza el bloque .topbar__logo--text
+          por esta sola línea:
+          <img src="img/logo.png" alt="De Mi Parte" class="logo-img">
+        -->
+        <img src="img/logo_topbar.png" alt="De Mi Parte" class="logo-img">
+      </a>
+
+      <!-- Menú derecho -->
+      <nav class="topbar__nav topbar__nav--right" aria-label="Menú derecho">
+        <a href="coleccion1.html">Colección</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main style="padding-top: var(--header-h);">
+    <!-- ── Back nav ──────────────────────────────────────── -->
+    <nav class="page-nav" aria-label="Navegación de página">
+      <a href="index.html" class="page-nav__link page-nav__link--back">Atrás</a>
+    </nav>
+
+    <!-- ── Banner ───────────────────────────────────────── -->
+    <div class="col-banner">
+      <!-- REEMPLAZAR: img/coleccion-banner.jpg · manos con anillos, atmosférico -->
+      <div class="col-banner__bg"></div>
+      <p class="col-banner__eyebrow">Colección Exclusiva</p>
+      <h1 class="col-banner__title">
+        DISEÑOS <em class="italic">de</em> AUTOR
+      </h1>
+    </div>
+
+    <!-- ── Collection items (cargados desde Firestore) ──── -->
+    <section class="col-list" aria-label="Diseños de la colección">
+      <div class="col-list__status" id="coleccionesStatus">Cargando colecciones…</div>
+      <div class="col-items-dynamic" id="coleccionesGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <p class="footer__nav-title">Servicios</p>
+        <ul class="footer__nav">
+          <li><a href="coleccion1.html">Colección</a></li>
+          <li><a href="servicios.html#digital">Invitación Digital</a></li>
+          <li><a href="servicios.html#web">Invitación Web</a></li>
+          <li><a href="servicios.html#branding">Branding</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer__col footer__col--center">
+        <a href="index.html" aria-label="De Mi Parte — Inicio">
+          <div class="footer__logo--text">
+            <span>DE MI PARTE</span>
+            <span>Wedding Design Studio</span>
+          </div>
+        </a>
+      </div>
+      <div class="footer__col">
+        <div class="footer__contact">
+          <p>info@demiparte.com</p>
+          <p>@demiparte.pe</p>
+        </div>
+        <div class="footer__legal">
+          <a href="terminos.html">Términos y condiciones</a>
+          <a href="privacidad.html">Protección de la Privacidad</a>
+        </div>
+      </div>
+    </div>
+    <p class="footer__bottom">© 2026 De mi Parte | Wedding Design Studio</p>
+  </footer>
+
+  <script>
+    const topbar = document.getElementById('topbar');
+    window.addEventListener('scroll', () => {
+      topbar.classList.toggle('topbar--scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+  <script type="module" src="coleccion.js"></script>
+  <script src="scroll-top.js" defer></script>
+
+</body>
+</html>

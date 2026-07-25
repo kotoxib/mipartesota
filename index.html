@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>De Mi Parte — Wedding Design Studio</title>
+  <meta name="description" content="Diseños de autor. Invitaciones y papelería exclusiva para bodas." />
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="inicio.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       TOPBAR
+  ═══════════════════════════════════════ -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+
+      <!-- Menú izquierdo -->
+      <nav class="topbar__nav topbar__nav--left" aria-label="Menú izquierdo">
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+      </nav>
+
+      <!-- Logo central — listo para imagen -->
+      <a href="index.html" class="topbar__logo" aria-label="De Mi Parte — Inicio">
+        <!--
+          LOGO: cuando tengas el archivo, reemplaza el bloque .topbar__logo--text
+          por esta sola línea:
+          <img src="img/logo.png" alt="De Mi Parte" class="logo-img">
+        -->
+        <img src="img/logo_topbar.png" alt="De Mi Parte" class="logo-img">
+      </a>
+
+      <!-- Menú derecho -->
+      <nav class="topbar__nav topbar__nav--right" aria-label="Menú derecho">
+        <a href="coleccion1.html">Colección</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main style="padding-top: var(--header-h);">
+
+    <!-- ═══════════════════════════════════════
+         HERO — texto centrado sobre imagen
+         Imagen: dispositivos sobre fondo gris plateado
+    ═══════════════════════════════════════ -->
+    <section class="hero" aria-label="Portada">
+      <!-- REEMPLAZAR: img/hero-bg.jpg — tablets y teléfonos sobre superficie gris -->
+      <div class="hero__bg"></div>
+      <div class="hero__overlay"></div>
+
+      <div class="hero__content">
+        <!-- Título principal: "DISEÑOS de AUTOR" -->
+        <h1 class="hero__headline">
+          DISEÑOS <em class="hero-de">de</em> AUTOR
+        </h1>
+        <!-- Subtítulo -->
+        <p class="hero__subline">Invitaciones y Papelería Exclusiva</p>
+        <!-- CTA -->
+        <a href="coleccion1.html" class="btn btn--light">Ver Colección</a>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+     SOBRE NOSOTROS (Banner Completo con Imagen de Fondo)
+     ═══════════════════════════════════════ -->
+<section class="about fade-in" id="nosotros">
+  <div class="about__wrapper">
+    <div class="about__content">
+      <span class="eyebrow">Sobre Nosotros</span>
+      <h2 class="about__heading">
+        Diseñamos invitaciones<br>
+        <em>AUTÉNTICAS</em> como<br>
+        tu <span class="italic">HISTORIA</span>
+      </h2>
+      <p class="about__text">
+        Las mejores historias nunca se parecen entre sí. Creemos en todas las formas de amor
+        y en la autenticidad de cada pareja. Por eso creamos propuestas visuales que capturan
+        tu esencia con sensibilidad, intención y carácter.
+      </p>
+      <p class="about__text">
+        Cada detalle está pensado para contar una historia única: la tuya. Una historia que no
+        sigue reglas, no responde a estereotipos y no podría pertenecerle a nadie más.
+      </p>
+      <div class="about__cta">
+        <a href="contacto.html" class="btn btn--dark">Cotizar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- ═══════════════════════════════════════
+         SERVICIOS (3 cards con hover overlay)
+    ═══════════════════════════════════════ -->
+    <section class="services" aria-label="Nuestros servicios">
+
+      <article class="service-card">
+        <div class="service-card__bg"></div>
+        <div class="service-card__overlay">
+          <a href="servicios.html#digital" class="btn btn--light">Invitaciones</a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-card__bg"></div>
+        <div class="service-card__overlay">
+          <a href="servicios.html#web" class="btn btn--light">Web</a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-card__bg"></div>
+        <div class="service-card__overlay">
+          <a href="servicios.html#branding" class="btn btn--light">Branding</a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         PERSONALIZAR / FORMULARIO
+         Diseño fiel a la imagen 3:
+         - Fondo cherry con textura de flores oscuras
+         - Encaje SVG en borde superior
+         - Sobre + foto pareja a la izquierda
+         - Formulario a la derecha
+    ═══════════════════════════════════════ -->
+    <section class="personalize fade-in" id="contacto">
+
+      <!-- Fondo texturizado: REEMPLAZAR img/personalizar-bg.jpg -->
+      <div class="personalize__bg"></div>
+
+      <!-- Encaje decorativo superior -->
+      <div class="personalize__lace" aria-hidden="true">
+        <img src="img/cinta_elemento.png" alt="">
+      </div>
+
+      <!-- Cuerpo: visual izquierda + formulario derecha -->
+      <div class="personalize__body">
+
+        <!-- Sobre + tarjeta + foto: ya vienen compuestos en una sola imagen -->
+        <div class="personalize__visual">
+          <img src="img/sobre_contacto.png" alt="¿Quieres personalizar tu invitación?" class="personalize__envelope">
+        </div>
+
+        <!-- Formulario -->
+        <div class="personalize__form-area">
+          <h2 class="personalize__intro">
+            ¡<em>Cuéntanos</em> tu <strong style="font-family:var(--font-primary);font-weight:100;font-style:normal;letter-spacing:0.04em;">IDEA!</strong>
+          </h2>
+          <p class="personalize__desc">
+            Las mejores historias nunca se parecen entre sí. Creemos en todas las formas de amor
+            y en la autenticidad de cada pareja. Por eso creamos propuestas visuales que capturan
+            su esencia con sensibilidad, intención y carácter.
+          </p>
+
+          <form action="#" method="post" novalidate>
+            <div class="form__field">
+              <input type="text" name="novios" id="novios" class="form__input"
+                placeholder="Nombre de los Novios" autocomplete="name" required />
+            </div>
+            <div class="form__field">
+              <input type="email" name="email" id="email" class="form__input"
+                placeholder="Correo de contacto" autocomplete="email" required />
+            </div>
+            <div class="form__field">
+              <input type="text" name="fecha" id="fecha" class="form__input"
+                placeholder="Fecha de la Boda" />
+            </div>
+            <div class="form__submit">
+              <button type="submit" class="btn btn--light">Enviar</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__grid">
+
+      <div class="footer__col">
+        <p class="footer__nav-title">Servicios</p>
+        <ul class="footer__nav">
+          <li><a href="coleccion1.html">Colección</a></li>
+          <li><a href="servicios.html#digital">Invitación Digital</a></li>
+          <li><a href="servicios.html#web">Invitación Web</a></li>
+          <li><a href="servicios.html#branding">Branding</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col footer__col--center">
+        <a href="index.html" class="footer__logo" aria-label="De Mi Parte — Inicio">
+          <img src="img/logo_footer.png" alt="De Mi Parte — Wedding Design Studio">
+        </a>
+      </div>
+
+      <div class="footer__col">
+        <div class="footer__contact">
+          <p>info@demiparte.com</p>
+          <p>@demiparte.pe</p>
+        </div>
+        <div class="footer__legal">
+          <a href="terminos.html">Términos y condiciones</a>
+          <a href="privacidad.html">Protección de la Privacidad</a>
+        </div>
+      </div>
+
+    </div>
+    <p class="footer__bottom">© 2026 De mi Parte | Wedding Design Studio</p>
+  </footer>
+
+  <script>
+    /* Fade-in on scroll — topbar ya tiene fondo cherry fijo */
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      }),
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+  <script src="scroll-top.js" defer></script>
+
+</body>
+</html>

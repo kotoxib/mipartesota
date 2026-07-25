@@ -1,0 +1,303 @@
+/* ============================================================
+   DE MI PARTE — inicio.css
+   ============================================================ */
+
+/* ── Hero — centrado, igual que la imagen ───────────────── */
+/* aspect-ratio = tamaño real de banner_principal.png (1921x1082):
+   así se ve la foto completa, sin recortar de más el margen alrededor
+   de los dispositivos (que es lo que la "acercaba"/agrandaba). */
+.hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1921 / 1082;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: #3a3530;
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  /* REEMPLAZAR: img/hero-bg.jpg — dispositivos sobre fondo gris/neutro */
+  background-image: url('img/banner_principal.png');
+  background-size: cover;
+  background-position: center;
+}
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.18);
+}
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* "DISEÑOS de AUTOR" — grande, cursiva, una sola línea */
+.hero__headline {
+  font-family: var(--font-primary);
+  font-style: italic;
+  font-weight: 100;
+  font-size: 87.78pt;
+  color: var(--color-text-on-banner);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  margin-bottom: 10px;
+  white-space: nowrap;
+}
+.hero__headline .hero-de {
+  font-style: italic;
+  font-size: 0.85em;
+}
+
+/* "Invitaciones y Papelería Exclusiva" */
+.hero__subline {
+  font-family: var(--font-primary);
+  font-style: italic;
+  font-weight: 100;
+  font-size: 71pt;
+  color: rgba(255,255,255,0.92);
+  margin-bottom: 36px;
+  letter-spacing: 0.01em;
+}
+
+/* ── About section ──────────────────────────────────────── */
+.about {
+  background-color: #f4f3ef; /* El color beige que unifica los extremos de las pantallas muy anchas */
+  width: 100%;
+  display: flex;
+  justify-content: center; /* Centra el contenido en pantallas ultra-wide */
+  box-sizing: border-box;
+}
+
+/* Una sola imagen de fondo (fondo_nosotros.png ya trae degradado + óvalo)
+   corre por TODA la sección; el texto va encima, igual que en el diseño.
+   aspect-ratio usa el tamaño real del archivo (1921x1281) para que
+   background-size:cover no recorte ni deforme el óvalo. */
+.about__wrapper {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  aspect-ratio: 1921 / 1281;
+  background-image: url('img/fondo_nosotros.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+}
+
+.about__content {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 46%;
+  padding: 0 6% 0 6%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about__heading {
+  font-family: var(--font-primary);
+  font-size: clamp(1.7rem, 2.4vw, 2.2rem);
+  color: var(--color-text);
+  margin-bottom: 20px;
+  line-height: 1.15;
+}
+
+.about__heading em {
+  font-style: normal;
+  font-weight: 100;
+  color: var(--color-cherry);
+}
+
+.about__heading .italic {
+  font-style: normal;
+}
+
+.about__text {
+  font-family: var(--font-secondary);
+  font-size: 20pt;
+  letter-spacing: 0;
+  line-height: 33pt;
+  text-align: justify;
+  text-align-last: left;
+  color: var(--color-text);
+  margin-bottom: 14px;
+}
+
+.about__cta {
+  margin-top: 16px;
+}
+/* ── Services ───────────────────────────────────────────── */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.service-card {
+  position: relative;
+  height: 1081.55px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.service-card__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--color-cherry);
+  transition: transform 0.55s ease;
+}
+/* Invitaciones: foto de teléfono */
+.service-card:nth-child(1) .service-card__bg {
+  background-image: url('img/servicios_invitaciones.png');
+}
+/* Web: REEMPLAZAR con la foto/mockup de la web cuando la tengas */
+.service-card:nth-child(2) .service-card__bg {
+  background-image: url('img/servicios_web.png');
+}
+/* Branding: flatlay de la papelería */
+.service-card:nth-child(3) .service-card__bg {
+  background-image: url('img/servicios_branding.png');
+}
+.service-card:hover .service-card__bg { transform: scale(1.06); }
+
+/* Botón siempre visible sobre la imagen; el velo guinda solo se
+   intensifica al pasar el mouse (la imagen queda visible por defecto). */
+.service-card__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(63,17,22,0);
+  transition: background 0.35s ease;
+  z-index: 2;
+}
+.service-card:hover .service-card__overlay { background: rgba(63,17,22,0.55); }
+
+/* ══════════════════════════════════════════════════════════
+   SECCIÓN PERSONALIZAR — fondo cherry con imagen de fondo,
+   encaje superior SVG, sobre + formulario lado a lado
+   ══════════════════════════════════════════════════════════ */
+.personalize {
+  position: relative;
+  background: var(--color-cherry-dark);
+  overflow: hidden;
+}
+
+/* Imagen de fondo (flores/textura) con tinte guinda encima.
+   REEMPLAZAR: img/personalizar-bg.jpg — flores oscuras, rosas borgoña.
+   El tinte va en el mismo background para que, apenas pongas la foto,
+   se vea automáticamente oscurecida en guinda sin tocar el CSS. */
+.personalize__bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(63,17,22,0.72), rgba(63,17,22,0.72)),
+    url('img/personalizar-bg.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Encaje SVG en el borde superior */
+.personalize__lace {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  line-height: 0;
+  pointer-events: none;
+}
+.personalize__lace svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Contenido: imagen izquierda + form derecha */
+.personalize__body {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 0;
+  padding: 48px 6% 64px;
+}
+
+/* ─ Columna imagen (sobre + tarjeta + foto, ya compuestos) ─ */
+.personalize__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.personalize__envelope {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+}
+
+/* ─ Columna formulario ─ */
+.personalize__form-area {
+  padding-left: 48px;
+}
+.personalize__intro {
+  font-family: var(--font-primary);
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  color: var(--color-text-on-banner);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.personalize__intro em { font-style: italic; }
+.personalize__desc {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.68);
+  line-height: 1.75;
+  max-width: 400px;
+  margin-bottom: 36px;
+}
+.form__field {
+  margin-bottom: 4px;
+}
+.form__input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.35);
+  padding: 16px 0 10px;
+  font-family: var(--font-secondary);
+  font-weight: 300;
+  font-size: 0.85rem;
+  color: var(--color-text-on-banner);
+  outline: none;
+  transition: border-color var(--transition);
+}
+.form__input::placeholder { color: rgba(255,255,255,0.5); }
+.form__input:focus { border-bottom-color: rgba(255,255,255,0.9); }
+.form__submit { margin-top: 36px; }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero { aspect-ratio: auto; height: 70vh; min-height: 420px; }
+  .hero__headline { font-size: 2.4rem; white-space: normal; }
+  .about__wrapper { aspect-ratio: auto; min-height: 480px; background-position: center right; }
+  .about__content { flex-basis: auto; width: 100%; max-width: none; padding: 48px 7%; }
+  .services { grid-template-columns: 1fr; }
+  .service-card { height: 320px; }
+  .personalize__body { grid-template-columns: 1fr; padding: 36px 7% 48px; }
+  .personalize__visual { margin-bottom: 40px; }
+  .personalize__form-area { padding-left: 0; }
+}
+@media (max-width: 600px) {
+  .hero__headline { font-size: 1.9rem; }
+  .hero__subline  { font-size: 1rem; }
+  .personalize__envelope { max-width: 320px; }
+}

@@ -1,0 +1,301 @@
+/* ============================================================
+   DE MI PARTE — coleccion.css
+   Shared styles for coleccion1.html & coleccion2.html
+   ============================================================ */
+
+/* ── Back/Next navigation ───────────────────────────────── */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 7%;
+  background: var(--color-beige);
+}
+.page-nav__link {
+  font-family: var(--font-secondary);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+.page-nav__link:hover { color: var(--color-cherry); gap: 12px; }
+.page-nav__link--back::before { content: '←'; }
+.page-nav__link--next::after  { content: '→'; }
+
+/* ── Collection Banner ──────────────────────────────────── */
+.col-banner {
+  position: relative;
+  background: var(--color-cherry);
+  overflow: hidden;
+  padding: 56px 7% 52px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.col-banner__bg {
+  position: absolute;
+  inset: 0;
+  /* REEMPLAZAR: img/coleccion-banner.jpg */
+  background-image: url('img/coleccion-banner.jpg');
+  background-size: cover;
+  background-position: center top;
+  opacity: 0.22;
+  mix-blend-mode: luminosity;
+}
+.col-banner__eyebrow {
+  font-family: var(--font-secondary);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 10px;
+  position: relative;
+}
+.col-banner__title {
+  font-family: var(--font-primary);
+  font-style: normal;
+  font-weight: 100;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--color-text-on-banner);
+  line-height: 1.05;
+  position: relative;
+}
+.col-banner__title .italic { font-style: italic; }
+
+/* ── Collection List (coleccion1) ───────────────────────── */
+.col-list {
+  padding: 80px 7%;
+  background: var(--color-beige);
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.col-item {
+  display: grid;
+  gap: 64px;
+  align-items: center;
+}
+.col-item--left  { grid-template-columns: 5fr 4fr; }
+.col-item--right { grid-template-columns: 4fr 5fr; }
+.col-item--right .col-item__image { order: 2; }
+.col-item--right .col-item__info  { order: 1; }
+
+.col-item__image {
+  position: relative;
+  overflow: hidden;
+}
+.col-item__image img,
+.col-item__image .img-placeholder {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+  background: #bfbab2;
+  transition: transform 0.55s ease;
+}
+.col-item:hover .col-item__image img,
+.col-item:hover .col-item__image .img-placeholder {
+  transform: scale(1.03);
+}
+
+.col-item__info { display: flex; flex-direction: column; gap: 16px; }
+
+.col-item__title {
+  font-family: var(--font-primary);
+  font-style: italic;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  color: var(--color-text);
+  font-weight: 100;
+}
+.col-item__desc {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--color-muted);
+  max-width: 360px;
+}
+.col-item__cta { margin-top: 8px; }
+
+/* ── Collection List — estado de carga / vacío / error ──── */
+.col-list__status {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  padding: 24px 0;
+}
+.col-list__status[hidden] { display: none; }
+.col-list__status--error { color: var(--color-cherry); }
+
+/* Wrapper invisible al layout: deja que los .col-item pintados por JS
+   actúen como hijos directos del flex-column de .col-list. */
+.col-items-dynamic { display: contents; }
+
+/* ── Grid de invitaciones (coleccion2): imagen + título + Ver Demo ── */
+.invitacion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 32px;
+}
+.invitacion-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.invitacion-card__image {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  background: #bfbab2;
+}
+.invitacion-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+.invitacion-card:hover .invitacion-card__image img { transform: scale(1.04); }
+.invitacion-card__name {
+  font-family: var(--font-primary);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--color-text);
+  text-align: center;
+  font-weight: 100;
+}
+.invitacion-card__cta { align-self: center; font-size: 0.65rem; }
+.invitacion-card__demo-link {
+  align-self: center;
+  font-family: var(--font-secondary);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  border-bottom: 1px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+.invitacion-card__demo-link:hover { color: var(--color-cherry); border-color: currentColor; }
+
+/* ─ Reservado para la futura página de detalle de invitación
+   (galería + descripción + precio + música) ─ */
+.invitaciones-list {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ─ Tarjeta de una invitación: galería + info ─ */
+.invitacion-item {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-border);
+}
+.invitacion-item:first-child { padding-top: 0; border-top: none; }
+
+.invitacion-item__main {
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: #bfbab2;
+  margin-bottom: 10px;
+}
+.invitacion-item__main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.invitacion-item__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.invitacion-item__thumb {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.6;
+  transition: opacity var(--transition), border-color var(--transition);
+}
+.invitacion-item__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.invitacion-item__thumb:hover { opacity: 1; }
+.invitacion-item__thumb.is-active { opacity: 1; border-color: var(--color-cherry); }
+
+.invitacion-item__info { display: flex; flex-direction: column; gap: 12px; }
+.invitacion-item__title {
+  font-family: var(--font-primary);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--color-text);
+}
+.invitacion-item__desc {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+.invitacion-item__meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+.invitacion-item__price {
+  font-family: var(--font-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-cherry);
+}
+.invitacion-item__music {
+  font-family: var(--font-secondary);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid currentColor;
+}
+.invitacion-item__music.is-yes { color: var(--color-cherry); }
+.invitacion-item__music.is-no  { color: var(--color-muted); }
+
+/* ── Collection Grid (coleccion2) ───────────────────────── */
+.col-grid-section {
+  padding: 80px 7%;
+  background: var(--color-beige);
+}
+.col-grid-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.col-grid-header__title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-text);
+}
+.col-grid-header__title span { font-family: var(--font-primary); font-weight: 100; font-style: normal; letter-spacing: 0.08em; display: block; }
+.col-grid-header__title em { color: var(--color-cherry); }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .col-item--left,
+  .col-item--right { grid-template-columns: 1fr; gap: 32px; }
+  .col-item--right .col-item__image { order: 0; }
+  .col-item--right .col-item__info  { order: 0; }
+  .col-list { gap: 56px; }
+  .invitacion-grid { grid-template-columns: repeat(2, 1fr); }
+  .invitacion-item { grid-template-columns: 1fr; gap: 20px; }
+  .invitaciones-list { gap: 40px; }
+}
+@media (max-width: 600px) {
+  .col-list { padding: 48px 6%; }
+  .col-grid-section { padding: 48px 6%; }
+  .page-nav { padding: 18px 6%; }
+  .invitacion-grid { grid-template-columns: 1fr; }
+}
